@@ -60,8 +60,8 @@ Repositoryの実態はinterfaceです。その機能が必要とする処理をI
 <ul>
 <li><b>Static Values</b></li>
 <p>static Valueとは、値を一時的に格納するクラスです。<br/>
-DBからデータを取得する際、静的にデータを取得できるクラスを作成することで、<br/>
-</p>
+DBからInfrastructure層でデータを取得する際、Domain層にInfrastructure層への中継クラスを置くことで<br/>
+やり取りを一元化できます。その中継クラスとして機能するものがStatic Valueです。</p>
 </ul>
 
 ### ・Infrastructure層
