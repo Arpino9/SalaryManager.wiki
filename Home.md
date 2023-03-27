@@ -4,6 +4,7 @@
 
 ## 各画面の構成
 ### メイン画面(明細入力画面)
+![勤怠入力](https://user-images.githubusercontent.com/77906739/227944607-62c5ce50-06e1-465a-972a-b4ae41d8bb12.png)
 <ul>
 <li><b>支給額</b></li>
 <p>給与明細の支給額を入力します。<br/>
