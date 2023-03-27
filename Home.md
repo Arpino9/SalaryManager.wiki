@@ -5,8 +5,8 @@
 ## 各画面の構成
 
 ## 各プロジェクト・フォルダの構成
-### ・Domain層
-<p>外部からの影響を受けない中核的なコードです。
+### Domain層
+<p>外部からの影響を受けない中核的なコードです。<br/>
 どこにも依存しない再利用が可能なロジックが該当します。</p>
 
 【フォルダ構成】
@@ -37,12 +37,13 @@ Entityで使う値は必要に応じて値オブジェクトを利用してく�
 <ul>
 <li><b>Modules > Logics</b></li>
 <p>Helperに比べると他クラスへの依存性が高いもので、ある程度共通化できるクラスを格納するフォルダです。<br/>
+Helpersとの違いは「ビジネスロジックの影響が残るものはLogics、どのプロジェクトでも使い回しできるものはHelpers」です。<br/>
 必要に応じて値オブジェクトへの変換を検討するようにしましょう。</p>
 </ul>
 
 <ul>
 <li><b>Repository</b></li>
-<p>Repositoryとは、Infrastructure層で取得されたデータをフォームに渡す際に必要になる概念です。<br/>
+<p>Repositoryとは、Infrastructure層で取得されたデータをフォームに渡す際に必要になる手法です。<br/>
 Repositoryの実態はinterfaceです。その機能が必要とする処理をInterfaceで作り、<br/>
 フォームからRepository越しに処理を行うことで可読性の向上やテスト容易性の向上に役立ちます。<br/>
 当プロジェクトでは1つのテーブルや、その他の外部接触媒体につき、1つのRepositoryが対応するように作っています。</p>
@@ -59,17 +60,86 @@ Repositoryの実態はinterfaceです。その機能が必要とする処理をI
 
 <ul>
 <li><b>Static Values</b></li>
-<p>static Valueとは、値を一時的に格納するクラスです。<br/>
+<p>Static Valueとは、値を一時的に格納するクラスです。<br/>
 DBからInfrastructure層でデータを取得する際、Domain層にInfrastructure層への中継クラスを置くことで<br/>
-やり取りを一元化できます。その中継クラスとして機能するものがStatic Valueです。</p>
+取得ロジックを一元化できます。その中継クラスとして機能するものがStatic Valueです。</p>
 </ul>
 
-### ・Infrastructure層
-SQL Serverなどの外部要素から影響を受けるコードです。
-たとえばSQL Serverのアップデートを行いたい場合も、Infrastructure層のみを変更すれば良いため、
+### Infrastructure層
+SQL Serverなどの外部要素から影響を受けるコードです。<br/>
+たとえばSQL Serverのアップデートを行いたい場合も、Infrastructure層のみを変更すれば良いため、<br/>
 変更箇所を局所化できるというメリットがあります。
 
-### ・WPF層, WinForm層
-UIに関係するコードをまとめるプロジェクトです。
-Windowsフォーム、XAMLなどUI言語ごとにプロジェクトを作ります。
+<ul>
+<li><b>SQLite</b></li>
+<p>SQLiteとの接触用クラスです。SQLを記述して実行させます。</p>
+</ul>
+
+<ul>
+<li><b>CSV</b></li>
+<p>CSVの入出力処理をまとめたフォルダです。</p>
+</ul>
+
+<ul>
+<li><b>Excel</b></li>
+<p>Microsoft Excelとの接触用クラスです。Excelシートへの読み書きロジックが格納されています。</p>
+</ul>
+
+<ul>
+<li><b>PDF</b></li>
+<p>Adobe Acrobat PDFとの接触用クラスです。PDFの変換ロジックが格納されています。</p>
+</ul>
+
+<ul>
+<li><b>XML</b></li>
+<p>XMLとの接触用クラスです。当プロジェクトではオプション画面の設定内容をXML形式で保存しています。</p>
+</ul>
+
+### WPF層
+UIに関係するコードをまとめるプロジェクトです。<br/>
+Windowsフォーム、XAMLなどUI言語ごとにプロジェクトを作ります。<br/>
 Infrastructure層同様に、レイアウト変更やWinForm→WPFなどの変更を行っても修正箇所が局所化できます。
+
+<ul>
+<li><b>Behavior</b></li>
+<p>Behaviorとは、フォームへの入力に制限を加える場合に用いる手法です。</p>
+</ul>
+
+<ul>
+<li><b>Converter</b></li>
+<p>Converterとは、XAMLフォームからバインディングする際に明示的に型変換を行う場合に用いる手法です。<br/>
+IValueConverterインターフェースを継承することで実装します。</p>
+</ul>
+
+<ul>
+<li><b>Interface</b></li>
+<p>WPF層での機能の土台となるメソッドを定義します。<br/>
+類似する機能を共通化することで可読性を高めます。</p>
+</ul>
+
+<ul>
+<li><b>Models</b></li>
+<p>MVVMのModel部分です。<br/>
+Viewに対するロジックを持たせます。必要に応じて共通化できる処理をDomain層に移動しています。</p>
+</ul>
+
+<ul>
+<li><b>UserControls</b></li>
+<p>MVVMのView部分のユーザーコントロールです。<br/>
+Window内に多くのコントロールがある場合、UserControlで分割して実装することで可読性を高めます。<br/>
+View Modelと連動させるために、View Model側からGet Instanceメソッドを呼び出すことで<br/>
+コンストラクタを立ち上げるのが特徴です。必要に応じてInterfaceを利用してください。</p>
+</ul>
+
+<ul>
+<li><b>ViewModels</b></li>
+<p>MVVMのViewModel部分です。<br/>
+ViewとModelの仲介部分に当たり、バインディングの対象となります。<br/>
+Viewと連動させるため、INotifyPropertyChangedを継承するのが特徴です。</p>
+</ul>
+
+<ul>
+<li><b>Window</b></li>
+<p>MVVMのView部分のXAML Windowです。<br/>
+内包するUser ControlではなくWindowに固有の機能がある場合、Windowに対応するView Modelを記述しています。</p>
+</ul>
