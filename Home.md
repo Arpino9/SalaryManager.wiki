@@ -1,2 +1,5 @@
-# Welcome to the SalaryManager wiki!
-## ・Entities
+# 給与明細管理(仮)
+## 使い方
+
+## 各プロジェクト・フォルダの構成
+### ・Entities
