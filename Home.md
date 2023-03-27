@@ -11,7 +11,7 @@
 
 【フォルダ構成】
 <ul>
-<li>Entities</li>
+<li><b>Entities</b></li>
 <p>Entityとは、1まとまりのデータを格納するDTO(Data Transfer Object)クラスです。<br/>
 当プロジェクトでは、テーブル1つにつき1つのEntityが対応しています。<br/>
 SQLを処理する際に、Entityごとに処理を行うことで効率的にやり取りできます。<br/>
@@ -19,32 +19,49 @@ Entityで使う値は必要に応じて値オブジェクトを利用してく�
 </ul>
 
 <ul>
-<li>Exceptions</li>
+<li><b>Exceptions</b></li>
 <p>ユーザー定義例外を格納するフォルダです。<br/>
 基本的には異常値(システムの継続に支障を与える値)を検知したら、例外を出すように実装するのが望ましいです。<br/>
+(昔はbool値でエラー判定を行うのが主流でしたが、可読性が落ちるので現在は例外を書くのが主流です)<br/>
 新規追加する際は、ある程度汎用性の高いクラスを実装するように心がけましょう。<br/>
 当プロジェクトでは、以上発生時に以下のログファイルに書き込みを行っています。<br/>
 .\SalaryManager\SalaryManager.WPF\bin\Debug\logs\SalaryManager.log</p>
 </ul>
 
 <ul>
-<li>Modules - Helpers</li>
+<li><b>Modules > Helpers</b></li>
 <p>string型の加工など、どのプロジェクトでも使い回しができるクラスをまとめたフォルダです。<br/>
 (「Microsoftが作っても良いレベルで汎用性が高いクラス」と説明されることもあります)</p>
 </ul>
-　
+
 <ul>
-<li>Modules - Logics</li>
+<li><b>Modules > Logics</b></li>
 <p>Helperに比べると他クラスへの依存性が高いもので、ある程度共通化できるクラスを格納するフォルダです。<br/>
 必要に応じて値オブジェクトへの変換を検討するようにしましょう。</p>
 </ul>
 
 <ul>
-<li>Repository</li>
+<li><b>Repository</b></li>
 <p>Repositoryとは、Infrastructure層で取得されたデータをフォームに渡す際に必要になる概念です。<br/>
 Repositoryの実態はinterfaceです。その機能が必要とする処理をInterfaceで作り、<br/>
 フォームからRepository越しに処理を行うことで可読性の向上やテスト容易性の向上に役立ちます。<br/>
 当プロジェクトでは1つのテーブルや、その他の外部接触媒体につき、1つのRepositoryが対応するように作っています。</p>
+</ul>
+
+<ul>
+<li><b>Value Objects</b></li>
+<p>値そのものにロジックをもたせる値オブジェクトを格納するフォルダです。<br/>
+値オブジェクトの使用用途としては、値がプリミティブ型で宣言された際に逐一変換ロジックを書く手間を減らすために<br/>
+値オブジェクトに変換ロジックを含めることで可読性が向上します。<br/>
+値オブジェクトを使うことでクラス単位で明確にロジックが分離され、かつ関心ごとに処理がまとまっているため、<br/>
+値そのものの再利用性を大幅に高めることもできます。</p>
+</ul>
+
+<ul>
+<li><b>Static Values</b></li>
+<p>static Valueとは、値を一時的に格納するクラスです。<br/>
+DBからデータを取得する際、静的にデータを取得できるクラスを作成することで、<br/>
+</p>
 </ul>
 
 ### ・Infrastructure層
