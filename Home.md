@@ -3,6 +3,8 @@
 ダウンロード後、フォルダ名を「SalaryManager」に変更してVisual Studio上でデバッグ実行し、exeファイルを起動してください。
 
 ## 各画面の構成
+※ソリューション作成時に配置されるファイルは説明を省略しています。
+
 ### メイン画面(明細入力画面)
 ![勤怠入力](https://user-images.githubusercontent.com/77906739/227944607-62c5ce50-06e1-465a-972a-b4ae41d8bb12.png)
 <ul>
@@ -116,8 +118,13 @@ DBからInfrastructure層でデータを取得する際、Domain層にInfrastruc
 </ul>
 
 <ul>
+<li><b>SalaryManager.config</b></li>
+<p>システムで使用される初期値が記載された構成ファイルです。</p>
+</ul>
+
+<ul>
 <li><b>Shared.cs</b></li>
-<p>構成ファイルから初期値を取り出し、クラスで使うための中継クラスです。<br/>
+<p>SalaryManager.configから初期値を取り出し、実際にクラスで使うための中継クラスです。<br/>
 (名前は「Default」の方がいい？要検討)</p>
 </ul>
 
@@ -198,4 +205,9 @@ Viewと連動させるため、INotifyPropertyChangedを継承するのが特徴
 <li><b>Window</b></li>
 <p>MVVMのView部分のXAML Windowです。<br/>
 内包するUser ControlではなくWindowに固有の機能がある場合、Windowに対応するView Modelを記述しています。</p>
+</ul>
+
+<ul>
+<li><b>App.xaml</b></li>
+<p>WPFで用いる共通のスタイルを格納するxamlファイルです。</p>
 </ul>
