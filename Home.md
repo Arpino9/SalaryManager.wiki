@@ -108,6 +108,19 @@ DBからInfrastructure層でデータを取得する際、Domain層にInfrastruc
 取得ロジックを一元化できます。その中継クラスとして機能するものがStatic Valueです。</p>
 </ul>
 
+<ul>
+<li><b>log4net.config</b></li>
+<p>ログを出力する構成ファイルです。<br/>
+ログの外部出力や、ところてん式に世代管理することも可能です。<br/>
+(詳しい変更方法は構成ファイル内に記載しています)</p>
+</ul>
+
+<ul>
+<li><b>Shared.cs</b></li>
+<p>構成ファイルから初期値を取り出し、クラスで使うための中継クラスです。<br/>
+(名前は「Default」の方がいい？要検討)</p>
+</ul>
+
 ### Infrastructure層
 SQL Serverなどの外部要素から影響を受けるコードです。<br/>
 たとえばSQL Serverのアップデートを行いたい場合も、Infrastructure層のみを変更すれば良いため、<br/>
