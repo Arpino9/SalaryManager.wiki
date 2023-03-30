@@ -191,7 +191,8 @@ IValueConverterインターフェースを継承することで実装します�
 <ul>
 <li><b>Models</b></li>
 <p>MVVMのModel部分です。<br/>
-外部(ViewModel)からrepositoryにnewすることで、独立性を保っています。(Dependency Injection：依存性注入)<br>
+外部(ViewModel)からrepository越しにSQLiteの読み込みクラスをnewさせることで、
+コンストラクタの起動と同時にSQL読み込みが完了する仕組みです(Dependency Injection：依存性注入)。<br>
 ここではViewに対するロジックを持たせます。必要に応じて共通化できる処理をDomain層に移動しています。</p>
 </ul>
 
