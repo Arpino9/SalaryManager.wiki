@@ -193,7 +193,8 @@ IValueConverterインターフェースを継承することで実装します�
 <p>MVVMのModel部分です。<br/>
 外部(ViewModel)からrepository越しにSQLiteの読み込みクラスをnewさせることで、
 コンストラクタの起動と同時にSQL読み込みが完了する仕組みです(Dependency Injection：依存性注入)。<br>
-ここではViewに対するロジックを持たせます。必要に応じて共通化できる処理をDomain層に移動しています。</p>
+こうすることで、確実に特定のSQLiteのテーブルを呼び出すことができます。<br>
+そして、Model内部ではViewに対するロジックを持たせます。必要に応じて共通化できる処理があればDomain層に移動しています。</p>
 </ul>
 
 <ul>
